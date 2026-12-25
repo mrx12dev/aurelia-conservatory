@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Conservatory — Architectural Botanical Glasshouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+
+</head>
+<body>
+  <!-- ======================================================================
+       1. TRANSLUCENT STICKY NAVBAR
+       ====================================================================== -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-aurelia py-3" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand-mark" href="#top">
+        <!-- Minimalist botanical arch mark -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <path d="M4 20V11a8 8 0 1 1 16 0v9" />
+          <path d="M12 20V6" />
+          <path d="M12 13c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4Z" />
+          <path d="M12 15c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4Z" />
+        </svg>
+        <span>Aurelia</span>
+      </a>
+
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#aureliaNav"
+        aria-controls="aureliaNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <i class="bi bi-list fs-4" style="color: var(--aurelia-text);"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="aureliaNav">
+        <ul class="navbar-nav mx-auto mb-3 mb-lg-0 text-center text-lg-start">
+          <li class="nav-item">
+            <a class="nav-link" href="#pavilions">Pavilions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#journal">Seasonal Journal</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#essentials">Visitor Notes</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row align-items-center gap-2 gap-lg-3">
+          <button
+            type="button"
+            class="btn btn-theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle Daylight or Twilight theme"
+          >
+            <i class="bi bi-sun" id="themeIcon"></i>
+            <span id="themeLabel">Daylight</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-aurelia-primary py-2 px-4"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#reservationDrawer"
+            aria-controls="reservationDrawer"
+          >
+            Reserve Visit
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       2. FULL-HEIGHT EDITORIAL HERO
+       ====================================================================== -->
+  <header id="top" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Column: Editorial Headline -->
+        <div class="col-lg-7 reveal is-visible">
+          <p class="eyebrow mb-3">
+            <span class="me-2">&mdash;</span>Architectural Botanical Sanctuary
+          </p>
+          <h1 class="display-editorial mb-4">
+            Where light, glass,<br />
+            and <em class="fst-italic">living architecture</em> breathe.
+          </h1>
+          <p class="text-muted-aurelia mb-5" style="max-width: 520px; font-size: 1.04rem; line-height: 1.78;">
+            Aurelia Conservatory is a quiet glasshouse campus housing three distinct microclimates,
+            curated seasonal exhibitions, and dawn acoustic hours designed for unhurried contemplation.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="#pavilions" class="btn btn-aurelia-primary">
+              Explore Pavilions
+              <i class="bi bi-arrow-down-right ms-2"></i>
+            </a>
+            <button
+              type="button"
+              class="btn btn-aurelia-outline"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#reservationDrawer"
+              aria-controls="reservationDrawer"
+            >
+              Private Hours
+            </button>
+          </div>
+
+          <div class="row g-4 mt-5 pt-3 border-top border-hairline" style="max-width: 520px;">
+            <div class="col-4">
+              <div class="font-serif fs-3 lh-1 mb-1">420+</div>
+              <div class="small text-muted-aurelia">Living species</div>
+            </div>
+            <div class="col-4">
+              <div class="font-serif fs-3 lh-1 mb-1">3</div>
+              <div class="small text-muted-aurelia">Glass pavilions</div>
+            </div>
+            <div class="col-4">
+              <div class="font-serif fs-3 lh-1 mb-1">07:30</div>
+              <div class="small text-muted-aurelia">Dawn silent entry</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Floating Atmosphere Card with Animated SVG Glasshouse Dome -->
+        <div class="col-lg-5 reveal is-visible reveal-delay-2">
+          <div class="atmosphere-card">
+            <div class="dome-visual-wrap text-center">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-muted-aurelia d-inline-flex align-items-center gap-2">
+                  <span class="live-dot"></span>
+                  Live Conservatory Telemetry
+                </span>
+                <span class="small text-muted-aurelia font-serif fst-italic" id="liveTimestamp">Updating…</span>
+              </div>
+
+              <!-- Delicate Inline SVG Glasshouse Dome & Botanical Silhouette -->
+              <svg
+                viewBox="0 0 360 220"
+                class="w-100 h-auto mt-1"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Architectural glasshouse dome line illustration"
+              >
+                <!-- Soft radial sun behind dome -->
+                <circle cx="242" cy="74" r="34" fill="currentColor" opacity="0.06" />
+                <circle cx="242" cy="74" r="20" stroke="var(--aurelia-accent)" stroke-width="0.9" opacity="0.5" />
+
+                <!-- Outer Glasshouse Arch Structure -->
+                <path d="M40 196 H320" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+                <path d="M62 196 V136 C62 72 114 34 180 34 C246 34 298 72 298 136 V196" stroke="currentColor" stroke-width="1.2" opacity="0.72" />
+                <path d="M98 196 V138 C98 86 134 48 180 48 C226 48 262 86 262 138 V196" stroke="currentColor" stroke-width="0.75" opacity="0.35" />
+                <path d="M138 196 V142 C138 102 156 64 180 64 C204 64 222 102 222 142 V196" stroke="currentColor" stroke-width="0.75" opacity="0.28" />
+                <!-- Horizontal glass mullions -->
+                <path d="M66 122 H294" stroke="currentColor" stroke-width="0.65" opacity="0.25" />
+                <path d="M88 86 H272" stroke="currentColor" stroke-width="0.65" opacity="0.22" />
+                <path d="M62 158 H298" stroke="currentColor" stroke-width="0.65" opacity="0.22" />
+                <!-- Crown lantern -->
+                <path d="M168 35 V24 H192 V35" stroke="currentColor" stroke-width="1" opacity="0.65" />
+                <path d="M180 24 V16" stroke="var(--aurelia-accent)" stroke-width="1" />
+
+                <!-- Gently swaying botanical stems inside dome -->
+                <g class="svg-sway">
+                  <path d="M180 196 C179 162 174 128 184 96" stroke="currentColor" stroke-width="1.35" opacity="0.85" />
+                  <path d="M179 164 C162 156 152 142 150 128 C164 134 174 148 179 164 Z" fill="var(--aurelia-accent)" opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+                  <path d="M178 148 C196 138 208 124 210 108 C194 114 184 130 178 148 Z" fill="currentColor" opacity="0.10" stroke="currentColor" stroke-width="0.9" />
+                  <path d="M181 124 C166 116 158 106 156 96 C168 100 176 112 181 124 Z" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="0.85" />
+                  <path d="M132 196 C131 174 126 156 118 144" stroke="currentColor" stroke-width="0.95" opacity="0.55" />
+                  <path d="M226 196 C228 172 235 154 244 140" stroke="currentColor" stroke-width="0.95" opacity="0.55" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="p-4">
+              <div class="row g-2">
+                <div class="col-6 col-sm-3">
+                  <div class="metric-pill text-center">
+                    <div class="small text-muted-aurelia mb-1" style="font-size: 0.72rem;">Temp</div>
+                    <div class="font-serif fs-4 lh-1 tabular-nums" id="metricTemp">21.4°</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="metric-pill text-center">
+                    <div class="small text-muted-aurelia mb-1" style="font-size: 0.72rem;">Humidity</div>
+                    <div class="font-serif fs-4 lh-1 tabular-nums" id="metricHumidity">68%</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="metric-pill text-center">
+                    <div class="small text-muted-aurelia mb-1" style="font-size: 0.72rem;">Mist Cycle</div>
+                    <div class="font-serif fs-4 lh-1 tabular-nums" id="metricMist">14m</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="metric-pill text-center">
+                    <div class="small text-muted-aurelia mb-1" style="font-size: 0.72rem;">Solar</div>
+                    <div class="font-serif fs-4 lh-1 tabular-nums" id="metricLight">4.8 klx</div>
+                  </div>
+                </div>
+              </div>
+              <p class="small text-muted-aurelia text-center mb-0 mt-3">
+                Current ambient reading from the Central Nave Dome.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. PAVILION EXPLORER (BOOTSTRAP NAV-PILLS + FILTERABLE GRID + MODAL)
+       ====================================================================== -->
+  <section id="pavilions" class="py-5 py-lg-6 my-4">
+    <div class="container">
+      <div class="row align-items-end g-4 mb-5 reveal">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-2">Living Architecture</p>
+          <h2 class="heading-editorial mb-0">Explore the Pavilions</h2>
+        </div>
+        <div class="col-lg-5 d-flex justify-content-lg-end">
+          <ul class="nav nav-pills pavilion-pills flex-wrap" id="pavilionFilterTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" type="button" role="tab" aria-selected="true" data-filter="all">All Pavilions</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" type="button" role="tab" aria-selected="false" data-filter="cloud">Cloud Forest</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" type="button" role="tab" aria-selected="false" data-filter="alpine">Alpine Stone</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" type="button" role="tab" aria-selected="false" data-filter="citrus">Citrus Orangery</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row g-4" id="pavilionGrid">
+        <!-- Card 1: Cloud Forest -->
+        <div class="col-md-6 col-lg-4 pavilion-col reveal" data-category="cloud">
+          <article class="pavilion-card">
+            <div class="pavilion-art art-cloud">
+              <span class="badge-glass position-absolute top-0 start-0 m-3">Wing I &bull; Mist</span>
+              <svg width="160" height="160" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+                <path d="M80 144 V28" opacity="0.85" />
+                <path d="M80 120 C54 114 36 96 30 76 C52 80 70 96 80 120Z" fill="currentColor" opacity="0.16" />
+                <path d="M80 104 C106 98 124 80 130 60 C108 64 90 80 80 104Z" fill="currentColor" opacity="0.14" />
+                <path d="M80 82 C60 76 46 62 42 46 C58 50 72 64 80 82Z" fill="currentColor" opacity="0.18" />
+                <path d="M80 62 C98 56 112 44 116 30 C100 34 88 46 80 62Z" fill="currentColor" opacity="0.14" />
+              </svg>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="font-serif fs-3 mb-0">Cloud Forest</h3>
+                <span class="small text-muted-aurelia">82% RH</span>
+              </div>
+              <p class="text-muted-aurelia small mb-4" style="line-height: 1.7;">
+                Tree ferns, suspended epiphytes, and cool overhead misting inspired by high-altitude montane valleys.
+              </p>
+              <div class="mt-auto pt-3 border-top border-hairline d-flex justify-content-between align-items-center">
+                <span class="small text-muted-aurelia"><i class="bi bi-thermometer-half me-1"></i>18.5°C</span>
+                <button
+                  type="button"
+                  class="btn btn-link p-0 text-decoration-none small fw-medium"
+                  style="color: var(--aurelia-accent);"
+                  data-dossier="cloud"
+                >
+                  View Botanical Dossier <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2: Alpine Stone -->
+        <div class="col-md-6 col-lg-4 pavilion-col reveal reveal-delay-1" data-category="alpine">
+          <article class="pavilion-card">
+            <div class="pavilion-art art-alpine">
+              <span class="badge-glass position-absolute top-0 start-0 m-3">Wing II &bull; Mineral</span>
+              <svg width="160" height="160" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+                <path d="M22 126 L62 66 L90 102 L114 74 L140 126 Z" fill="currentColor" opacity="0.12" />
+                <path d="M22 126 H140" opacity="0.6" />
+                <circle cx="80" cy="48" r="14" stroke-dasharray="3 4" opacity="0.65" />
+                <path d="M80 126 V88" opacity="0.7" />
+                <path d="M80 102 C72 96 68 88 68 80 C74 84 78 92 80 102Z" fill="currentColor" opacity="0.2" />
+                <path d="M80 106 C88 100 92 92 92 84 C86 88 82 96 80 106Z" fill="currentColor" opacity="0.2" />
+              </svg>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="font-serif fs-3 mb-0">Alpine Stone</h3>
+                <span class="small text-muted-aurelia">44% RH</span>
+              </div>
+              <p class="text-muted-aurelia small mb-4" style="line-height: 1.7;">
+                Sculpted limestone terraces framing dwarf conifers, cushion moss, and resilient high-ridge flora.
+              </p>
+              <div class="mt-auto pt-3 border-top border-hairline d-flex justify-content-between align-items-center">
+                <span class="small text-muted-aurelia"><i class="bi bi-thermometer-half me-1"></i>14.2°C</span>
+                <button
+                  type="button"
+                  class="btn btn-link p-0 text-decoration-none small fw-medium"
+                  style="color: var(--aurelia-accent);"
+                  data-dossier="alpine"
+                >
+                  View Botanical Dossier <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3: Citrus Orangery -->
+        <div class="col-md-6 col-lg-4 pavilion-col reveal reveal-delay-2" data-category="citrus">
+          <article class="pavilion-card">
+            <div class="pavilion-art art-citrus">
+              <span class="badge-glass position-absolute top-0 start-0 m-3">Wing III &bull; Warmth</span>
+              <svg width="160" height="160" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+                <circle cx="80" cy="70" r="34" fill="currentColor" opacity="0.12" />
+                <path d="M80 138 V92" opacity="0.85" />
+                <path d="M58 138 H102" opacity="0.65" />
+                <path d="M80 92 C66 80 56 66 54 50 C70 54 78 70 80 92Z" fill="currentColor" opacity="0.16" />
+                <path d="M80 86 C94 74 106 60 108 46 C92 50 84 66 80 86Z" fill="currentColor" opacity="0.16" />
+                <circle cx="98" cy="78" r="9" fill="currentColor" opacity="0.28" />
+                <circle cx="63" cy="84" r="7" fill="currentColor" opacity="0.24" />
+              </svg>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="font-serif fs-3 mb-0">Citrus Orangery</h3>
+                <span class="small text-muted-aurelia">58% RH</span>
+              </div>
+              <p class="text-muted-aurelia small mb-4" style="line-height: 1.7;">
+                Terracotta urns of bergamot, bitter orange, and jasmine bathed in long southern daylight.
+              </p>
+              <div class="mt-auto pt-3 border-top border-hairline d-flex justify-content-between align-items-center">
+                <span class="small text-muted-aurelia"><i class="bi bi-thermometer-half me-1"></i>23.8°C</span>
+                <button
+                  type="button"
+                  class="btn btn-link p-0 text-decoration-none small fw-medium"
+                  style="color: var(--aurelia-accent);"
+                  data-dossier="citrus"
+                >
+                  View Botanical Dossier <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. SEASONAL JOURNAL & VISITOR ESSENTIALS (ASYMMETRIC GRID col-lg-7 / col-lg-5)
+       ====================================================================== -->
+  <section id="journal" class="py-5 py-lg-6 my-4 border-top border-hairline">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <!-- Left Column: Interactive Bootstrap Carousel -->
+        <div class="col-lg-7 reveal">
+          <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+              <p class="eyebrow mb-2">Seasonal Journal</p>
+              <h2 class="heading-editorial mb-0">Light Across the Year</h2>
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="stepper-btn"
+                type="button"
+                data-bs-target="#seasonalCarousel"
+                data-bs-slide="prev"
+                aria-label="Previous season"
+              >
+                <i class="bi bi-arrow-left"></i>
+              </button>
+              <button
+                class="stepper-btn"
+                type="button"
+                data-bs-target="#seasonalCarousel"
+                data-bs-slide="next"
+                aria-label="Next season"
+              >
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="seasonalCarousel" class="carousel slide carousel-fade journal-carousel" data-bs-ride="carousel" data-bs-interval="6500">
+            <div class="carousel-inner">
+              <!-- Slide 1: Spring Dew -->
+              <div class="carousel-item active">
+                <div class="journal-slide slide-spring">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge-glass">Chapter I &bull; Spring</span>
+                    <span class="small opacity-75">March — May</span>
+                  </div>
+                  <svg viewBox="0 0 280 90" class="w-100 h-auto my-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                    <path d="M10 80 H270" opacity="0.35" />
+                    <path d="M70 80 C70 42 104 20 140 20 C176 20 210 42 210 80" opacity="0.55" />
+                    <path d="M140 80 V34" />
+                    <path d="M140 62 C122 56 112 44 110 32 C126 36 136 48 140 62Z" fill="currentColor" opacity="0.22" />
+                    <path d="M140 54 C158 48 168 36 170 24 C154 28 144 40 140 54Z" fill="currentColor" opacity="0.22" />
+                    <circle cx="218" cy="24" r="10" fill="currentColor" opacity="0.2" />
+                  </svg>
+                  <div class="my-2" style="max-width: 460px;">
+                    <h3 class="font-serif display-5 mb-3">Spring Dew</h3>
+                    <p class="opacity-75 mb-0" style="line-height: 1.78;">
+                      Condensation gathers softly along the cast-iron ribs at dawn as new maidenhair fronds unfurl beneath pale northern sun.
+                    </p>
+                  </div>
+                  <div class="small opacity-75 font-serif fst-italic">
+                    Best visited during Quiet Entry &bull; 07:30 — 09:00
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Summer Glass -->
+              <div class="carousel-item">
+                <div class="journal-slide slide-summer">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge-glass">Chapter II &bull; Summer</span>
+                    <span class="small opacity-75">June — August</span>
+                  </div>
+                  <svg viewBox="0 0 280 90" class="w-100 h-auto my-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                    <path d="M10 80 H270" opacity="0.35" />
+                    <circle cx="140" cy="40" r="24" fill="currentColor" opacity="0.16" />
+                    <circle cx="140" cy="40" r="14" stroke-dasharray="3 4" />
+                    <path d="M140 80 V58" />
+                    <path d="M90 80 L140 40 L190 80" opacity="0.3" />
+                  </svg>
+                  <div class="my-2" style="max-width: 460px;">
+                    <h3 class="font-serif display-5 mb-3">Summer Glass</h3>
+                    <p class="opacity-75 mb-0" style="line-height: 1.78;">
+                      Linen shading canopies soften the afternoon zenith, turning the Citrus Orangery into a warm sanctuary of neroli and terracotta shadow.
+                    </p>
+                  </div>
+                  <div class="small opacity-75 font-serif fst-italic">
+                    Twilight apertures open Fridays until 21:00
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Autumn Fern -->
+              <div class="carousel-item">
+                <div class="journal-slide slide-autumn">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge-glass">Chapter III &bull; Autumn</span>
+                    <span class="small opacity-75">September — November</span>
+                  </div>
+                  <svg viewBox="0 0 280 90" class="w-100 h-auto my-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                    <path d="M10 80 H270" opacity="0.35" />
+                    <path d="M140 80 C138 56 128 36 112 20" />
+                    <path d="M140 80 C142 54 156 34 176 22" />
+                    <path d="M132 60 C114 58 100 48 94 38 C110 40 124 48 132 60Z" fill="currentColor" opacity="0.22" />
+                    <path d="M148 56 C166 54 180 44 186 34 C170 36 156 44 148 56Z" fill="currentColor" opacity="0.22" />
+                  </svg>
+                  <div class="my-2" style="max-width: 460px;">
+                    <h3 class="font-serif display-5 mb-3">Autumn Fern</h3>
+                    <p class="opacity-75 mb-0" style="line-height: 1.78;">
+                      Low amber rays slice diagonally through the Cloud Forest mist, illuminating bronze spore patterns and damp basalt pathways.
+                    </p>
+                  </div>
+                  <div class="small opacity-75 font-serif fst-italic">
+                    Guided Botany Walks every Saturday at 10:30
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4: Winter Mist -->
+              <div class="carousel-item">
+                <div class="journal-slide slide-winter">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge-glass">Chapter IV &bull; Winter</span>
+                    <span class="small opacity-75">December — February</span>
+                  </div>
+                  <svg viewBox="0 0 280 90" class="w-100 h-auto my-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                    <path d="M10 80 H270" opacity="0.35" />
+                    <path d="M60 56 Q100 44 140 56 T220 56" opacity="0.5" />
+                    <path d="M80 68 Q115 58 150 68 T200 68" opacity="0.35" />
+                    <path d="M100 80 V44 C100 22 180 22 180 44 V80" opacity="0.55" />
+                    <circle cx="140" cy="36" r="5" fill="currentColor" opacity="0.35" />
+                  </svg>
+                  <div class="my-2" style="max-width: 460px;">
+                    <h3 class="font-serif display-5 mb-3">Winter Mist</h3>
+                    <p class="opacity-75 mb-0" style="line-height: 1.78;">
+                      Outside frost frames the steel arches while inside the conservatory holds a serene 21°C—a quiet refuge of evergreen scent and warm tea.
+                    </p>
+                  </div>
+                  <div class="small opacity-75 font-serif fst-italic">
+                    Botanical tea service inside the Reading Alcove
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex align-items-center justify-content-between">
+            <div class="carousel-indicators carousel-indicators-editorial">
+              <button type="button" data-bs-target="#seasonalCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Spring Dew"></button>
+              <button type="button" data-bs-target="#seasonalCarousel" data-bs-slide-to="1" aria-label="Summer Glass"></button>
+              <button type="button" data-bs-target="#seasonalCarousel" data-bs-slide-to="2" aria-label="Autumn Fern"></button>
+              <button type="button" data-bs-target="#seasonalCarousel" data-bs-slide-to="3" aria-label="Winter Mist"></button>
+            </div>
+            <span class="small text-muted-aurelia">01 &mdash; 04</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Clean Borderless Bootstrap Accordion -->
+        <div class="col-lg-5 reveal reveal-delay-1" id="essentials">
+          <p class="eyebrow mb-2">Visitor Essentials</p>
+          <h2 class="heading-editorial mb-4">Preparing Your Visit</h2>
+
+          <div class="accordion accordion-editorial" id="essentialsAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accAcoustic" aria-expanded="true" aria-controls="accAcoustic">
+                  Acoustic Hours
+                </button>
+              </h3>
+              <div id="accAcoustic" class="accordion-collapse collapse show" data-bs-parent="#essentialsAccordion">
+                <div class="accordion-body">
+                  Mornings from 07:30 to 09:00 are reserved for silent contemplation. Phones are kept on mute and conversations are softly paused inside the Cloud Forest dome.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accPhoto" aria-expanded="false" aria-controls="accPhoto">
+                  Photography Etiquette
+                </button>
+              </h3>
+              <div id="accPhoto" class="accordion-collapse collapse" data-bs-parent="#essentialsAccordion">
+                <div class="accordion-body">
+                  Handheld, non-flash photography is warmly welcomed throughout all pavilions. Tripods and editorial lighting rigs may be booked during Private Hours.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accWalks" aria-expanded="false" aria-controls="accWalks">
+                  Guided Botany Walks
+                </button>
+              </h3>
+              <div id="accWalks" class="accordion-collapse collapse" data-bs-parent="#essentialsAccordion">
+                <div class="accordion-body">
+                  Every Wednesday and Saturday at 10:30, our head horticulturists lead an intimate 60-minute walk capped at twelve guests, exploring propagation and microclimate balance.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accAccess" aria-expanded="false" aria-controls="accAccess">
+                  Accessibility
+                </button>
+              </h3>
+              <div id="accAccess" class="accordion-collapse collapse" data-bs-parent="#essentialsAccordion">
+                <div class="accordion-body">
+                  All three glasshouses feature step-free limestone pathways, tactile botanical plaques, and climate-controlled resting benches. Complimentary wheelchairs are available at reception.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4B. ADMISSION & VISITING HOURS
+       ====================================================================== -->
+  <section id="admission" class="py-5 py-lg-6 my-4 border-top border-hairline">
+    <div class="container">
+      <div class="row align-items-end g-4 mb-5 reveal">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-2">Timed Admission</p>
+          <h2 class="heading-editorial mb-0">Admission &amp; Visiting Hours</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <p class="small text-muted-aurelia mb-0">
+            Tuesday &ndash; Sunday, <span class="tabular-nums">07:30 &ndash; 18:30</span> &bull; Fridays until <span class="tabular-nums">21:00</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Tier 1: General Admission -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="pavilion-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="eyebrow">Standard Pass</span>
+              <span class="badge rounded-pill border border-hairline text-muted-aurelia fw-normal px-3 py-1">Most Popular</span>
+            </div>
+            <h3 class="font-serif fs-2 mb-1">General Admission</h3>
+            <div class="d-flex align-items-baseline gap-2 my-3">
+              <span class="font-serif display-5 tabular-nums">$24</span>
+              <span class="small text-muted-aurelia">/ adult</span>
+            </div>
+            <p class="small text-muted-aurelia mb-4" style="line-height: 1.7;">
+              Full daylight access across Cloud Forest, Alpine Stone, and Citrus Orangery with digital botanical field guide.
+            </p>
+            <ul class="list-unstyled small text-muted-aurelia mb-4 d-grid gap-2">
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>All 3 glasshouse pavilions</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Self-paced reading alcove</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Optional audio tour (+$6/guest)</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-aurelia-primary w-100 mt-auto select-tier-btn"
+              data-tier="General Admission"
+              data-tier-price="24"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#reservationDrawer"
+            >
+              Select &amp; Reserve
+            </button>
+          </article>
+        </div>
+
+        <!-- Tier 2: Evening Twilight -->
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+          <article class="pavilion-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="eyebrow">Late Access</span>
+              <span class="badge rounded-pill border border-hairline text-muted-aurelia fw-normal px-3 py-1 tabular-nums">17:30 &ndash; 21:00</span>
+            </div>
+            <h3 class="font-serif fs-2 mb-1">Evening Twilight</h3>
+            <div class="d-flex align-items-baseline gap-2 my-3">
+              <span class="font-serif display-5 tabular-nums">$32</span>
+              <span class="small text-muted-aurelia">/ adult</span>
+            </div>
+            <p class="small text-muted-aurelia mb-4" style="line-height: 1.7;">
+              Unwind beneath warmly lit steel arches as mist settles over the canopy and acoustic ambient sound plays softly.
+            </p>
+            <ul class="list-unstyled small text-muted-aurelia mb-4 d-grid gap-2">
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Extended after-hours entry</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Complimentary herbal tea cup</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Reduced capacity for quietude</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-aurelia-outline w-100 mt-auto select-tier-btn"
+              data-tier="Evening Twilight"
+              data-tier-price="32"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#reservationDrawer"
+            >
+              Select &amp; Reserve
+            </button>
+          </article>
+        </div>
+
+        <!-- Tier 3: Botanical Member -->
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+          <article class="pavilion-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="eyebrow">Patron &amp; Academic</span>
+              <span class="badge rounded-pill border border-hairline text-muted-aurelia fw-normal px-3 py-1">Student / Senior $16</span>
+            </div>
+            <h3 class="font-serif fs-2 mb-1">Botanical Member</h3>
+            <div class="d-flex align-items-baseline gap-2 my-3">
+              <span class="font-serif display-5 tabular-nums">$0</span>
+              <span class="small text-muted-aurelia">/ timed pass</span>
+            </div>
+            <p class="small text-muted-aurelia mb-4" style="line-height: 1.7;">
+              Complimentary priority entry for annual patrons, plus discounted conservatory passes for students and seniors.
+            </p>
+            <ul class="list-unstyled small text-muted-aurelia mb-4 d-grid gap-2">
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Priority dawn silent entry</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Free guided botany walks</li>
+              <li><i class="bi bi-check2 me-2" style="color: var(--aurelia-accent);"></i>Quarterly print journal</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-aurelia-outline w-100 mt-auto select-tier-btn"
+              data-tier="Student / Senior"
+              data-tier-price="16"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#reservationDrawer"
+            >
+              Select &amp; Reserve
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. MINIMALIST FOOTER
+       ====================================================================== -->
+  <footer class="border-top border-hairline py-5 mt-5">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <div class="navbar-brand-mark mb-3">Aurelia Conservatory</div>
+          <p class="small text-muted-aurelia mb-3" style="max-width: 300px; line-height: 1.75;">
+            Open Tuesday through Sunday, 07:30 — 18:30. Extended twilight admission on Fridays until 21:00.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#top" class="text-muted-aurelia" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#top" class="text-muted-aurelia" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            <a href="#top" class="text-muted-aurelia" aria-label="Journal RSS"><i class="bi bi-rss"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <p class="eyebrow mb-2">Quarterly Dispatch</p>
+          <p class="small text-muted-aurelia mb-3">
+            Quiet notes on seasonal blooms, twilight openings, and botanical essays.
+          </p>
+          <form id="newsletterForm" class="needs-validation" novalidate>
+            <div class="input-group">
+              <input
+                type="email"
+                class="form-control form-control-aurelia"
+                id="newsletterEmail"
+                placeholder="Your email address"
+                aria-label="Your email address"
+                required
+              />
+              <button class="btn btn-aurelia-primary ms-2" type="submit">Subscribe</button>
+            </div>
+            <div class="small mt-2 d-none" id="newsletterConfirm" style="color: var(--aurelia-accent);">
+              Thank you — you are on the seasonal dispatch list.
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3 d-flex flex-column align-items-lg-end justify-content-between">
+          <button
+            type="button"
+            class="btn btn-aurelia-outline btn-sm py-2 px-3 mb-3"
+            id="backToTop"
+          >
+            Back to Top <i class="bi bi-arrow-up ms-1"></i>
+          </button>
+          <p class="small text-muted-aurelia mb-0">&copy; 2026 Aurelia Conservatory</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       6. BOTANICAL DOSSIER MODAL
+       ====================================================================== -->
+  <div class="modal fade modal-aurelia" id="dossierModal" tabindex="-1" aria-labelledby="dossierModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom border-hairline px-4 py-3">
+          <div>
+            <div class="eyebrow" id="dossierWing">Wing I &bull; Microclimate Dossier</div>
+            <h3 class="modal-title font-serif fs-2 mb-0" id="dossierModalLabel">Cloud Forest</h3>
+          </div>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted-aurelia mb-4" id="dossierDesc" style="line-height: 1.78;"></p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="metric-pill">
+                <div class="small text-muted-aurelia">Temperature</div>
+                <div class="font-serif fs-4" id="dossierTemp">18.5°C</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="metric-pill">
+                <div class="small text-muted-aurelia">Humidity</div>
+                <div class="font-serif fs-4" id="dossierHumidity">82%</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="metric-pill">
+                <div class="small text-muted-aurelia">Light Index</div>
+                <div class="font-serif fs-4" id="dossierLight">3.4 klx</div>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="font-serif fs-4 mb-2">Signature Species</h4>
+          <ul class="list-unstyled mb-4" id="dossierSpecies"></ul>
+
+          <div class="p-3 rounded-4 border border-hairline" style="background-color: var(--aurelia-surface);">
+            <div class="small fw-medium mb-1"><i class="bi bi-compass me-2" style="color: var(--aurelia-accent);"></i>Visiting Note</div>
+            <div class="small text-muted-aurelia" id="dossierTip"></div>
+          </div>
+        </div>
+        <div class="modal-footer border-top border-hairline px-4 py-3">
+          <button type="button" class="btn btn-aurelia-outline py-2 px-4" data-bs-dismiss="modal">Close</button>
+          <button
+            type="button"
+            class="btn btn-aurelia-primary py-2 px-4"
+            data-bs-dismiss="modal"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#reservationDrawer"
+          >
+            Reserve This Pavilion
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       7. INTERACTIVE VISIT RESERVATION OFFCANVAS DRAWER
+       ====================================================================== -->
+  <div
+    class="offcanvas offcanvas-end offcanvas-aurelia"
+    tabindex="-1"
+    id="reservationDrawer"
+    aria-labelledby="reservationDrawerLabel"
+    style="width: min(460px, 100vw);"
+  >
+    <div class="offcanvas-header border-bottom border-hairline px-4 py-4">
+      <div>
+        <div class="eyebrow">Timed Admission</div>
+        <h2 class="offcanvas-title font-serif fs-2 mb-0" id="reservationDrawerLabel">Reserve Your Visit</h2>
+      </div>
+      <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body p-4 d-flex flex-column">
+      <form id="reservationForm" class="needs-validation d-flex flex-column flex-grow-1" novalidate>
+        <!-- Admission Tier Selector -->
+        <div class="mb-3">
+          <label class="form-label small text-muted-aurelia d-block">Admission Tier</label>
+          <div class="d-flex flex-wrap gap-2" id="tierSelectGroup">
+            <button type="button" class="slot-btn active" data-tier="General Admission" data-tier-price="24">General ($24)</button>
+            <button type="button" class="slot-btn" data-tier="Evening Twilight" data-tier-price="32">Twilight ($32)</button>
+            <button type="button" class="slot-btn" data-tier="Student / Senior" data-tier-price="16">Student ($16)</button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="visitDate" class="form-label small text-muted-aurelia">Preferred Date</label>
+          <input type="date" class="form-control form-control-aurelia" id="visitDate" required />
+          <div class="invalid-feedback">Please select a visit date.</div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label small text-muted-aurelia mb-0">Timed Entry Slot</label>
+            <span class="small tabular-nums" style="color: var(--aurelia-accent);" id="spotsRemaining">14 spots remaining</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="timeSlotGroup">
+            <button type="button" class="slot-btn active" data-slot="10:00 AM" data-spots="14">10:00 AM</button>
+            <button type="button" class="slot-btn" data-slot="12:30 PM" data-spots="9">12:30 PM</button>
+            <button type="button" class="slot-btn" data-slot="3:00 PM" data-spots="18">3:00 PM</button>
+            <button type="button" class="slot-btn" data-slot="6:00 PM" data-spots="6">6:00 PM</button>
+          </div>
+        </div>
+
+        <!-- Static Interactive Guest Steppers -->
+        <div class="mb-3">
+          <label class="form-label small text-muted-aurelia d-block">Guests</label>
+          <div class="rounded-4 border border-hairline p-3 d-grid gap-2" style="background: var(--aurelia-surface);">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <div class="small fw-medium">Adults</div>
+                <div class="small text-muted-aurelia tabular-nums" id="adultPriceLabel">$24 each &bull; +$2 preservation fee</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="stepper-btn" id="adultMinus" aria-label="Decrease adults"><i class="bi bi-dash"></i></button>
+                <span class="font-serif fs-5 tabular-nums" style="min-width: 1.4rem; text-align: center;" id="adultCount">2</span>
+                <button type="button" class="stepper-btn" id="adultPlus" aria-label="Increase adults"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between border-top border-hairline pt-2">
+              <div>
+                <div class="small fw-medium">Students / Seniors</div>
+                <div class="small text-muted-aurelia tabular-nums">$16 each</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="stepper-btn" id="studentMinus" aria-label="Decrease students"><i class="bi bi-dash"></i></button>
+                <span class="font-serif fs-5 tabular-nums" style="min-width: 1.4rem; text-align: center;" id="studentCount">0</span>
+                <button type="button" class="stepper-btn" id="studentPlus" aria-label="Increase students"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between border-top border-hairline pt-2">
+              <div>
+                <div class="small fw-medium">Children (under 12)</div>
+                <div class="small text-muted-aurelia tabular-nums">$0 &bull; Complimentary</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="stepper-btn" id="childMinus" aria-label="Decrease children"><i class="bi bi-dash"></i></button>
+                <span class="font-serif fs-5 tabular-nums" style="min-width: 1.4rem; text-align: center;" id="childCount">0</span>
+                <button type="button" class="stepper-btn" id="childPlus" aria-label="Increase children"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Guided Audio Tour -->
+        <div class="mb-3 form-check form-switch p-3 rounded-4 border border-hairline d-flex align-items-center justify-content-between" style="background: var(--aurelia-surface); padding-left: 1rem !important;">
+          <div>
+            <label class="form-check-label small fw-medium d-block" for="audioTourToggle">Guided Audio Tour</label>
+            <span class="small text-muted-aurelia tabular-nums">+$6 per guest</span>
+          </div>
+          <input class="form-check-input m-0" type="checkbox" role="switch" id="audioTourToggle" style="cursor: pointer; width: 2.5rem; height: 1.3rem;" />
+        </div>
+
+        <!-- Live Price Summary -->
+        <div class="mt-auto pt-3 border-top border-hairline">
+          <div class="d-grid gap-1 small mb-2">
+            <div class="d-flex justify-content-between text-muted-aurelia">
+              <span id="guestSummaryLabel">2 guests &bull; Ticket subtotal</span>
+              <span class="tabular-nums" id="ticketSubtotal">$48</span>
+            </div>
+            <div class="d-flex justify-content-between text-muted-aurelia">
+              <span>Guided Audio Tour</span>
+              <span class="tabular-nums" id="audioTotal">$0</span>
+            </div>
+            <div class="d-flex justify-content-between text-muted-aurelia">
+              <span>Preservation fee ($2/adult)</span>
+              <span class="tabular-nums" id="feeTotal">$4</span>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center pt-2 border-top border-hairline mb-3">
+            <span class="small fw-medium">Grand Total</span>
+            <span class="font-serif fs-2 tabular-nums" id="summaryTotal">$52</span>
+          </div>
+          <button type="submit" class="btn btn-aurelia-primary w-100 py-3" id="confirmReserveBtn">
+            Reserve Pass <i class="bi bi-arrow-up-right ms-1"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       8. BOOTSTRAP TOAST NOTIFICATION
+       ====================================================================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 p-md-4" style="z-index: 1080;">
+    <div id="reservationToast" class="toast toast-aurelia" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body p-3 d-flex align-items-start gap-3">
+        <i class="bi bi-check-circle fs-5 mt-1" style="color: var(--aurelia-accent);"></i>
+        <div class="flex-grow-1">
+          <div class="font-serif fs-5 lh-sm mb-1">Reservation Confirmed</div>
+          <div class="small opacity-75" id="toastMessage">Your conservatory pass is ready.</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS (includes Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+<script src="script.js"></script>
+</body>
+</html>

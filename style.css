@@ -1,0 +1,679 @@
+:root,
+[data-bs-theme="light"] {
+    --aurelia-canvas: #F7F5F0;
+    --aurelia-surface: #EFEBE2;
+    --aurelia-surface-elevated: rgba(255, 253, 249, 0.78);
+    --aurelia-text: #1A2E22;
+    --aurelia-text-muted: #5E7063;
+    --aurelia-accent: #C27A56;
+    --aurelia-accent-hover: #A96543;
+    --aurelia-border: rgba(26, 46, 34, 0.12);
+    --aurelia-border-strong: rgba(26, 46, 34, 0.22);
+    --aurelia-glass-bg: rgba(247, 245, 240, 0.72);
+    --aurelia-shadow-soft: 0 24px 60px -20px rgba(26, 46, 34, 0.10);
+    --aurelia-shadow-lift: 0 28px 65px -18px rgba(26, 46, 34, 0.16);
+    --aurelia-glow-1: rgba(194, 122, 86, 0.14);
+    --aurelia-glow-2: rgba(94, 112, 99, 0.14);
+
+    /* Bootstrap native variable overrides */
+    --bs-body-bg: var(--aurelia-canvas);
+    --bs-body-color: var(--aurelia-text);
+    --bs-body-font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bs-secondary-color: var(--aurelia-text-muted);
+    --bs-border-color: var(--aurelia-border);
+    --bs-tertiary-bg: var(--aurelia-surface);
+    --bs-emphasis-color: var(--aurelia-text);
+    --bs-primary: var(--aurelia-accent);
+    --bs-primary-rgb: 194, 122, 86;
+    --bs-link-color: var(--aurelia-text);
+    --bs-link-hover-color: var(--aurelia-accent);
+    --bs-border-radius: 1rem;
+    --bs-border-radius-lg: 1.5rem;
+    --bs-border-radius-xl: 2rem;
+
+    --aurelia-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-bs-theme="dark"] {
+    --aurelia-canvas: #101814;
+    --aurelia-surface: #18241E;
+    --aurelia-surface-elevated: rgba(24, 36, 30, 0.80);
+    --aurelia-text: #F0ECE1;
+    --aurelia-text-muted: #9BB0A2;
+    --aurelia-accent: #D89670;
+    --aurelia-accent-hover: #E5A783;
+    --aurelia-border: rgba(240, 236, 225, 0.12);
+    --aurelia-border-strong: rgba(240, 236, 225, 0.24);
+    --aurelia-glass-bg: rgba(16, 24, 20, 0.74);
+    --aurelia-shadow-soft: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+    --aurelia-shadow-lift: 0 30px 70px -18px rgba(0, 0, 0, 0.62);
+    --aurelia-glow-1: rgba(216, 150, 112, 0.14);
+    --aurelia-glow-2: rgba(155, 176, 162, 0.10);
+
+    --bs-body-bg: var(--aurelia-canvas);
+    --bs-body-color: var(--aurelia-text);
+    --bs-secondary-color: var(--aurelia-text-muted);
+    --bs-border-color: var(--aurelia-border);
+    --bs-tertiary-bg: var(--aurelia-surface);
+    --bs-emphasis-color: var(--aurelia-text);
+    --bs-primary: var(--aurelia-accent);
+    --bs-primary-rgb: 216, 150, 112;
+    --bs-link-color: var(--aurelia-text);
+    --bs-link-hover-color: var(--aurelia-accent);
+}
+
+/* ==========================================================================
+       2. GLOBAL BASE, TYPOGRAPHY & SUBTLE GRAIN TEXTURE
+       ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--aurelia-canvas);
+    color: var(--aurelia-text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+    transition: background-color 0.55s var(--aurelia-ease), color 0.55s var(--aurelia-ease);
+    position: relative;
+}
+
+/* Ultra-subtle organic film grain overlay via inline SVG data URI */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 48;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.display-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 40;
+    font-size: clamp(2.85rem, 6vw, 5.25rem);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+}
+
+.heading-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-variation-settings: "opsz" 72, "SOFT" 30;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aurelia-accent);
+}
+
+.text-muted-aurelia {
+    color: var(--aurelia-text-muted);
+}
+
+.border-hairline {
+    border-color: var(--aurelia-border) !important;
+}
+
+/* ==========================================================================
+       3. TRANSLUCENT STICKY NAVBAR
+       ========================================================================== */
+.navbar-aurelia {
+    background-color: var(--aurelia-glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--aurelia-border);
+    transition: background-color 0.4s var(--aurelia-ease), border-color 0.4s var(--aurelia-ease), padding 0.4s var(--aurelia-ease);
+}
+
+.navbar-brand-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--aurelia-text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.navbar-aurelia .nav-link {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--aurelia-text-muted);
+    padding: 0.5rem 0.9rem;
+    position: relative;
+    transition: color 0.3s var(--aurelia-ease);
+}
+
+.navbar-aurelia .nav-link:hover,
+.navbar-aurelia .nav-link:focus {
+    color: var(--aurelia-text);
+}
+
+/* ==========================================================================
+       4. BESPOKE BUTTONS
+       ========================================================================== */
+.btn-aurelia-primary {
+    background-color: var(--aurelia-text);
+    color: var(--aurelia-canvas);
+    border: 1px solid var(--aurelia-text);
+    border-radius: 999px;
+    padding: 0.78rem 1.7rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: all 0.38s var(--aurelia-ease);
+}
+
+.btn-aurelia-primary:hover,
+.btn-aurelia-primary:focus-visible {
+    background-color: var(--aurelia-accent);
+    border-color: var(--aurelia-accent);
+    color: #FBF9F5;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px rgba(194, 122, 86, 0.45);
+}
+
+.btn-aurelia-primary:active {
+    transform: translateY(0);
+}
+
+.btn-aurelia-outline {
+    background-color: transparent;
+    color: var(--aurelia-text);
+    border: 1px solid var(--aurelia-border-strong);
+    border-radius: 999px;
+    padding: 0.78rem 1.7rem;
+    font-size: 0.84rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: all 0.38s var(--aurelia-ease);
+}
+
+.btn-aurelia-outline:hover,
+.btn-aurelia-outline:focus-visible {
+    border-color: var(--aurelia-text);
+    background-color: var(--aurelia-surface);
+    color: var(--aurelia-text);
+    transform: translateY(-2px);
+}
+
+.btn-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    background: var(--aurelia-surface);
+    color: var(--aurelia-text);
+    border: 1px solid var(--aurelia-border);
+    transition: all 0.35s var(--aurelia-ease);
+}
+
+.btn-theme-toggle:hover {
+    border-color: var(--aurelia-accent);
+    color: var(--aurelia-accent);
+}
+
+/* ==========================================================================
+       5. FULL-HEIGHT EDITORIAL HERO & ATMOSPHERE CARD
+       ========================================================================== */
+.hero-section {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 4.5rem 0 5.5rem;
+    background:
+        radial-gradient(ellipse 60% 55% at 80% 30%, var(--aurelia-glow-1), transparent 70%),
+        radial-gradient(ellipse 50% 50% at 15% 75%, var(--aurelia-glow-2), transparent 70%);
+}
+
+.atmosphere-card {
+    background: var(--aurelia-surface-elevated);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--aurelia-border);
+    border-radius: 2rem;
+    box-shadow: var(--aurelia-shadow-soft);
+    overflow: hidden;
+    transition: transform 0.6s var(--aurelia-ease), box-shadow 0.6s var(--aurelia-ease);
+}
+
+.atmosphere-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--aurelia-shadow-lift);
+}
+
+.dome-visual-wrap {
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 25%, rgba(194, 122, 86, 0.20), transparent 62%),
+        linear-gradient(180deg, rgba(94, 112, 99, 0.08) 0%, rgba(26, 46, 34, 0.03) 100%);
+    border-bottom: 1px solid var(--aurelia-border);
+    padding: 2.2rem 1.75rem 1.2rem;
+}
+
+.metric-pill {
+    background: var(--aurelia-canvas);
+    border: 1px solid var(--aurelia-border);
+    border-radius: 1.1rem;
+    padding: 0.9rem 1rem;
+    transition: border-color 0.3s var(--aurelia-ease);
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--aurelia-accent);
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(194, 122, 86, 0.55);
+    animation: pulse-dot 2.8s infinite ease-out;
+}
+
+@keyframes pulse-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(194, 122, 86, 0.55);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(194, 122, 86, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(194, 122, 86, 0);
+    }
+}
+
+@keyframes gentle-sway {
+
+    0%,
+    100% {
+        transform: rotate(-1.2deg);
+    }
+
+    50% {
+        transform: rotate(1.2deg);
+    }
+}
+
+.svg-sway {
+    transform-origin: 50% 92%;
+    animation: gentle-sway 7.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+       6. PAVILION EXPLORER (PILLS + CARDS)
+       ========================================================================== */
+.pavilion-pills {
+    gap: 0.5rem;
+}
+
+.pavilion-pills .nav-link {
+    border-radius: 999px;
+    padding: 0.55rem 1.35rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--aurelia-text-muted);
+    border: 1px solid var(--aurelia-border);
+    background: transparent;
+    transition: all 0.35s var(--aurelia-ease);
+}
+
+.pavilion-pills .nav-link:hover {
+    color: var(--aurelia-text);
+    border-color: var(--aurelia-border-strong);
+}
+
+.pavilion-pills .nav-link.active {
+    background-color: var(--aurelia-text);
+    color: var(--aurelia-canvas);
+    border-color: var(--aurelia-text);
+}
+
+.pavilion-card {
+    background-color: var(--aurelia-surface-elevated);
+    border: 1px solid var(--aurelia-border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s var(--aurelia-ease), box-shadow 0.5s var(--aurelia-ease), border-color 0.4s var(--aurelia-ease);
+}
+
+.pavilion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--aurelia-shadow-lift);
+    border-color: var(--aurelia-border-strong);
+}
+
+.pavilion-art {
+    height: 215px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--aurelia-border);
+}
+
+.pavilion-art svg {
+    transition: transform 0.7s var(--aurelia-ease);
+}
+
+.pavilion-card:hover .pavilion-art svg {
+    transform: scale(1.045);
+}
+
+.art-cloud {
+    background:
+        radial-gradient(circle at 25% 20%, rgba(155, 176, 162, 0.32), transparent 60%),
+        linear-gradient(145deg, #21382C 0%, #375343 52%, #1C2E24 100%);
+    color: #EBF1EC;
+}
+
+.art-alpine {
+    background:
+        radial-gradient(circle at 75% 25%, rgba(240, 236, 225, 0.32), transparent 55%),
+        linear-gradient(145deg, #3A4340 0%, #56635E 50%, #2D3532 100%);
+    color: #F4F1EA;
+}
+
+.art-citrus {
+    background:
+        radial-gradient(circle at 70% 20%, rgba(216, 150, 112, 0.42), transparent 58%),
+        linear-gradient(145deg, #5B3E2B 0%, #8A5A3E 52%, #432F21 100%);
+    color: #FAF3E8;
+}
+
+.art-conservatory {
+    background:
+        radial-gradient(circle at 50% 15%, rgba(194, 122, 86, 0.25), transparent 60%),
+        linear-gradient(145deg, #2A3C32 0%, #465C4E 55%, #1E2C24 100%);
+    color: #F0ECE1;
+}
+
+.badge-glass {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FAF8F3;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.78rem;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+       7. SEASONAL JOURNAL CAROUSEL & BORDERLESS ACCORDION
+       ========================================================================== */
+.journal-carousel {
+    border-radius: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--aurelia-border);
+    box-shadow: var(--aurelia-shadow-soft);
+}
+
+.journal-slide {
+    min-height: 455px;
+    padding: 3rem 2.75rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.slide-spring {
+    background:
+        radial-gradient(circle at 80% 18%, rgba(232, 206, 178, 0.45), transparent 55%),
+        linear-gradient(155deg, #2A3F32 0%, #415C4B 100%);
+    color: #F6F2E9;
+}
+
+.slide-summer {
+    background:
+        radial-gradient(circle at 75% 22%, rgba(216, 150, 112, 0.48), transparent 58%),
+        linear-gradient(155deg, #4E3B2C 0%, #7C543A 100%);
+    color: #FAF4EB;
+}
+
+.slide-autumn {
+    background:
+        radial-gradient(circle at 82% 20%, rgba(194, 122, 86, 0.38), transparent 55%),
+        linear-gradient(155deg, #322A24 0%, #584336 100%);
+    color: #F4EFE6;
+}
+
+.slide-winter {
+    background:
+        radial-gradient(circle at 78% 18%, rgba(186, 204, 198, 0.30), transparent 58%),
+        linear-gradient(155deg, #1E2825 0%, #34443F 100%);
+    color: #EFF3F1;
+}
+
+.carousel-indicators-editorial {
+    position: static;
+    margin: 0;
+    justify-content: flex-start;
+    gap: 0.45rem;
+}
+
+.carousel-indicators-editorial [data-bs-target] {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--aurelia-text);
+    opacity: 0.25;
+    border: 0;
+    transition: width 0.35s var(--aurelia-ease), opacity 0.35s var(--aurelia-ease);
+}
+
+.carousel-indicators-editorial .active {
+    width: 44px;
+    opacity: 1;
+    background-color: var(--aurelia-accent);
+}
+
+/* Borderless Editorial Accordion */
+.accordion-editorial .accordion-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--aurelia-border);
+    border-radius: 0 !important;
+}
+
+.accordion-editorial .accordion-button {
+    background: transparent;
+    color: var(--aurelia-text);
+    font-family: 'Fraunces', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    padding: 1.35rem 0;
+    box-shadow: none !important;
+    transition: color 0.3s var(--aurelia-ease);
+}
+
+.accordion-editorial .accordion-button:not(.collapsed) {
+    color: var(--aurelia-accent);
+}
+
+.accordion-editorial .accordion-button::after {
+    background-size: 0.95rem;
+    opacity: 0.65;
+}
+
+[data-bs-theme="dark"] .accordion-editorial .accordion-button::after {
+    filter: invert(1);
+}
+
+.accordion-editorial .accordion-body {
+    padding: 0 0 1.4rem;
+    color: var(--aurelia-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+/* ==========================================================================
+       8. MODAL, OFFCANVAS & FORM CONTROLS
+       ========================================================================== */
+.modal-aurelia .modal-content,
+.offcanvas-aurelia {
+    background-color: var(--aurelia-canvas);
+    color: var(--aurelia-text);
+    border-color: var(--aurelia-border);
+}
+
+.modal-aurelia .modal-content {
+    border-radius: 1.75rem;
+    overflow: hidden;
+    border: 1px solid var(--aurelia-border);
+    box-shadow: var(--aurelia-shadow-lift);
+}
+
+.form-control-aurelia,
+.form-select-aurelia {
+    background-color: var(--aurelia-surface);
+    border: 1px solid var(--aurelia-border);
+    color: var(--aurelia-text);
+    border-radius: 0.9rem;
+    padding: 0.72rem 1rem;
+    font-size: 0.9rem;
+    transition: border-color 0.3s var(--aurelia-ease), box-shadow 0.3s var(--aurelia-ease);
+}
+
+.form-control-aurelia:focus,
+.form-select-aurelia:focus {
+    background-color: var(--aurelia-surface);
+    color: var(--aurelia-text);
+    border-color: var(--aurelia-accent);
+    box-shadow: 0 0 0 0.2rem rgba(194, 122, 86, 0.16);
+}
+
+.slot-btn {
+    border: 1px solid var(--aurelia-border);
+    background: var(--aurelia-surface);
+    color: var(--aurelia-text);
+    border-radius: 999px;
+    padding: 0.48rem 0.95rem;
+    font-size: 0.8rem;
+    transition: all 0.28s var(--aurelia-ease);
+}
+
+.slot-btn:hover {
+    border-color: var(--aurelia-accent);
+}
+
+.slot-btn.active {
+    background: var(--aurelia-text);
+    color: var(--aurelia-canvas);
+    border-color: var(--aurelia-text);
+}
+
+.stepper-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--aurelia-border-strong);
+    background: transparent;
+    color: var(--aurelia-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s var(--aurelia-ease);
+}
+
+.stepper-btn:hover {
+    background: var(--aurelia-text);
+    color: var(--aurelia-canvas);
+    border-color: var(--aurelia-text);
+}
+
+/* Toast */
+.toast-aurelia {
+    background-color: var(--aurelia-text);
+    color: var(--aurelia-canvas);
+    border: 1px solid var(--aurelia-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--aurelia-shadow-lift);
+}
+
+/* ==========================================================================
+       9. SCROLL REVEAL & REDUCED MOTION
+       ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.85s var(--aurelia-ease), transform 0.85s var(--aurelia-ease);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .svg-sway,
+    .live-dot {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
